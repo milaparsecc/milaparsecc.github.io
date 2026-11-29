@@ -657,7 +657,7 @@
         "title": "05 Merch"
       },
       [
-        "/media/mynds/totes-51ed4a.mp4",
+        "/media/mynds/tote-body-1a8162.jpg",
         "/media/mynds/tote-model-bd4c84.jpg"
       ],
       [
@@ -684,7 +684,10 @@
       "space-karlin",
       "first-class-social-ads"
     ],
-    "seamless": true
+    "seamless": true,
+    "hiddenGallery": [
+      "/media/mynds/totes-51ed4a.mp4"
+    ]
   },
   {
     "title": "Rubin Production",
