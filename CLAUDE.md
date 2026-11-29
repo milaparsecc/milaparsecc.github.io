@@ -119,7 +119,8 @@ explain them in plain language (she writes in Russian), and never leave the buil
   Space Karlín Menus chapter: bar photo (full width), then a row of 3 squares: menu wall close-up, printed CZ/EN
   menus mockup, Christmas menus mockup (owner's AI mockups, Nov 2026). Window photo closes the gallery.
 - Gallery item `{ "type": "row", "ratio"?, "items": [{ "src", "pos"? }] }` → side-by-side row that fits the screen height: boxes (ratio, default 4:5; Mynds totes 1:1) capped at
-  100svh − 98px, object-fit cover with per-photo focus `pos` (Mynds totes — owner wanted both photos fully visible on her screen).
+  100svh − 98px, object-fit cover with per-photo focus `pos` (built for Mynds totes, now unused: owner preferred full-width uncropped squares over fitting the screen;
+  she rejected side margins). Mynds totes row = plain [square tote, square girl] row.
 - `hiddenGallery` — gallery items kept in the data but not shown (First Class: Sebepřijetí set, hidden Nov 2026 until the
   owner adds more design; move it back into `gallery` to show it).
 - `titleScript` — optional word after the title in Adobe Handwriting (e.g. la FORMULA + "Christmas").
