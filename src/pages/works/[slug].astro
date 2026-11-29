@@ -956,6 +956,10 @@ const buildId = Date.now().toString(36);
   /* row that always fits the screen height: photos keep 4:5 on tall screens, on short screens
      they are trimmed top/bottom (focus point per photo via `pos`) so both are seen whole */
   .project__row.is-fit > img, .project__row.is-fit > video { width: 100%; aspect-ratio: var(--ratio); max-height: calc(100svh - 98px); object-fit: cover; }
+
+  /* Some browsers draw a hairline at a video's right edge when it sits flush against a photo (it vanished in
+     screenshots): the video is 2px wider and those 2px are clipped, so the edge never shows */
+  .project__gallery.is-seamless .project__row > video { width: calc(100% + 2px); max-width: none; clip-path: inset(0 2px 0 0); }
 </style>
 
 <script>
