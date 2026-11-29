@@ -656,10 +656,19 @@
         "type": "heading",
         "title": "05 Merch"
       },
-      [
-        "/media/mynds/tote-body-9eb18c.jpg",
-        "/media/mynds/tote-model-bd4c84.jpg"
-      ],
+      {
+        "type": "row",
+        "items": [
+          {
+            "src": "/media/mynds/tote-body-5e89d6.jpg",
+            "pos": "50% 50%"
+          },
+          {
+            "src": "/media/mynds/tote-model-bd4c84.jpg",
+            "pos": "50% 20%"
+          }
+        ]
+      },
       [
         "/media/mynds/caps-2a9cf7.jpg",
         "/media/mynds/cap-pins-1b6fe4.jpg",
