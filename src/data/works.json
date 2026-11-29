@@ -664,10 +664,11 @@
             "pos": "50% 50%"
           },
           {
-            "src": "/media/mynds/tote-model-bd4c84.jpg",
-            "pos": "50% 20%"
+            "src": "/media/mynds/tote-model-e7fd2d.jpg",
+            "pos": "50% 30%"
           }
-        ]
+        ],
+        "ratio": "1 / 1"
       },
       [
         "/media/mynds/caps-2a9cf7.jpg",

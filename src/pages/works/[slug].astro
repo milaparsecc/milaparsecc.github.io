@@ -151,7 +151,7 @@ const buildId = Date.now().toString(36);
               : <img src={media(src)} alt={alt()} loading="lazy" />))}
           </div>
         ) : typeof item === "object" && item.type === "row" ? (
-          <div class="project__row is-fit" style={`--cols: ${item.items.length}`}>
+          <div class="project__row is-fit" style={`--cols: ${item.items.length};--ratio:${item.ratio || "4 / 5"}`}>
             {item.items.map((it: any) => (isVideo(it.src)
               ? <video src={media(it.src)} autoplay muted loop playsinline aria-label={alt()} style={`object-position:${it.pos || "50% 50%"}`} />
               : <img src={media(it.src)} alt={alt()} loading="lazy" style={`object-position:${it.pos || "50% 50%"}`} />))}
@@ -955,7 +955,7 @@ const buildId = Date.now().toString(36);
 
   /* row that always fits the screen height: photos keep 4:5 on tall screens, on short screens
      they are trimmed top/bottom (focus point per photo via `pos`) so both are seen whole */
-  .project__row.is-fit > img, .project__row.is-fit > video { width: 100%; aspect-ratio: 4 / 5; max-height: calc(100svh - 98px); object-fit: cover; }
+  .project__row.is-fit > img, .project__row.is-fit > video { width: 100%; aspect-ratio: var(--ratio); max-height: calc(100svh - 98px); object-fit: cover; }
 </style>
 
 <script>
