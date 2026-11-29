@@ -108,7 +108,8 @@ explain them in plain language (she writes in Russian), and never leave the buil
   ("boring"), a logo split with a cursor window and a "Different minds meet." type poster ("horrible"), and the idea
   list (poster generator, wristband switcher, live programme, map, cap with pins, badge…). She wants the identity shown
   in use — strong mockups/visualisations and interactive ideas on the level of the palette — to be found together.
-  Print/wayfinding/merch chapters wait for her files. Merch opens with a square row: totes-*.mp4 (her 7 tote designs, 1080², 0.5 s each,
+  Print/wayfinding/merch chapters wait for her files. Merch opens with a square row: totes-*.mp4 (her 7 tote designs, 1440² — sizes must be multiples of 16, 1080 showed a thin dark
+  line on the right edge in her browser — 0.5 s each,
   hard cuts, mynds first, then body→soul; no mind tote) | tote-model-*.jpg (her photo: girl with totes on mint).
 - Gallery item `{ "type": "set", "title", "items": [...] }` → small label + a row (e.g. one ad campaign per book;
   4 per row on desktop, 2 on phones). Used in First Class Social Ads. Items may be .mp4 (silent autoplay loop),
