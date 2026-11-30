@@ -130,6 +130,8 @@ explain them in plain language (she writes in Russian), and never leave the buil
 - Order of projects in the file = order on the site.
 
 ## Links & sharing
+- Custom domain: milaparsec.com (Namecheap DNS: 4 A records @ → 185.199.108–111.153, CNAME www → milaparsecc.github.io;
+  set in repo Settings → Pages, Nov 30 2026; was Adobe Portfolio before). SITE comes from configure-pages, so redeploy after domain changes.
 - `?work=<service slug or its start>` opens that tab on the homepage or /works (e.g. `/?work=social`, `/works?work=packaging`).
 - Link previews (Open Graph): `site.json` → `seo.image` (1200×630) for most pages; project pages use `cover`/`thumbnail` (non-GIF) and `tagline`.
 
