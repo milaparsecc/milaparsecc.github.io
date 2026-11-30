@@ -47,3 +47,163 @@
  </button>
 </aside>
 
+<script id=sf-live>window.SF_DATA = {
+  answerCss: ".sf-ans{padding:4px 24px 24px 80px;color:#525252;font-size:18px;line-height:1.6}@media(max-width:640px){.sf-ans{padding:0 20px 20px 20px;font-size:16px}}",
+  answers: {
+    "Je Improovio opravdu zdarma?": "Ano! Základní funkce Improovio jsou zcela zdarma. Můžete se ptát na cokoliv a získávat personalizované rady bez jakýchkoli poplatků.",
+    "Jak rychle dostanu odpověď na svou otázku?": "Odpovědi dostáváte okamžitě! Naše AI analyzuje vaši situaci a poskytne relevantní rady během několika sekund.",
+    "Jsou rady opravdu personalizované?": "Rozhodně! Každá rada je přizpůsobena právě vaší situaci, věku, životnímu stylu a konkrétním výzvám, kterým čelíte.",
+    "Na jaké oblasti se Improovio zaměřuje?": "Pomáháme s produktivitou, vztahy, zdravím, kariérou, financemi, mindfulness, digital detoxem a mnoha dalšími oblastmi osobního rozvoje.",
+    "Mohu se spolehnout na vědeckost rad?": "Všechny naše rady vycházejí z ověřených vědeckých poznatků a práce renomovaných odborníků na osobní rozvoj a psychologii.",
+    "Jak zabezpečená jsou moje osobní data?": "Bezpečnost vašich dat je pro nás prioritou. Všechny informace jsou šifrovány a zpracovávány v souladu s GDPR. Nikdy nesdílíme vaše osobní údaje s třetími stranami.",
+    "Nahradí Improovio skutečného terapeuta nebo kouče?": "Improovio je skvělý nástroj pro každodenní podporu a motivaci, ale nenahrazuje odbornou terapii při vážných problémech. Doporučujeme konzultovat s odborníkem při závažnějších psychických obtížích."
+  },
+  prep: function () {
+    var src = document.querySelector('[role=tabpanel][id$="content-knihy"]');
+    var data = { psycholog: ["Psycholog", [1,1,1,0,0,0]], "ai-chat": ["AI chat", [0,1,0,1,0,1]] };
+    Object.keys(data).forEach(function (k) {
+      var p = document.querySelector('[role=tabpanel][id$="content-' + k + '"]');
+      if (!src || !p || p.innerHTML.trim()) return;
+      p.innerHTML = src.innerHTML;
+      var ths = p.querySelectorAll("thead th"); if (ths[2]) ths[2].textContent = data[k][0];
+      p.querySelectorAll("tbody tr").forEach(function (tr, i) {
+        var s = tr.querySelectorAll("td")[2] && tr.querySelectorAll("td")[2].querySelector("span");
+        if (!s) return; var ok = data[k][1][i];
+        s.textContent = ok ? "✅" : "❌"; s.className = ok ? "text-3xl" : "text-3xl opacity-50";
+      });
+    });
+  }
+};
+
+/* Restores the live behaviour of this saved page (SingleFile copy): accordions, tabs, carousels,
+   scroll reveal and counters. Texts of panels that were never opened when the page was saved are filled from DATA. */
+(function () {
+  var D = window.SF_DATA || {};
+  var reduce = matchMedia("(prefers-reduced-motion: reduce)").matches;
+  var css = document.createElement("style");
+  css.textContent =
+    ".sf-acc{overflow:hidden;transition:height .35s cubic-bezier(.4,0,.2,1)}" +
+    ".sf-rv{opacity:0;transform:translateY(24px);transition:opacity .7s ease,transform .7s cubic-bezier(.2,.7,.2,1)}" +
+    ".sf-rv.sf-in{opacity:1;transform:none}" +
+    "[aria-roledescription=carousel] .overflow-hidden>.flex{transition:transform .6s cubic-bezier(.4,0,.2,1)}" +
+    (D.answerCss || "");
+  document.head.appendChild(css);
+
+  if (typeof D.prep === "function") D.prep();
+  /* ---- fill content that was empty in the saved copy ---- */
+  (D.fill || []).forEach(function (f) {
+    var el = document.querySelector(f.sel);
+    if (el && !el.innerHTML.trim()) el.innerHTML = f.html;
+  });
+
+  /* ---- accordions ---- */
+  function wireAcc(root) {
+    root.querySelectorAll("button[aria-controls][aria-expanded]").forEach(function (b, i) {
+      if (b.dataset.sfAcc) return; b.dataset.sfAcc = 1;
+      var c = document.getElementById(b.getAttribute("aria-controls"));
+      if (!c) return;
+      var q = (b.textContent || "").replace(/\s+/g, " ").trim();
+      var ans = (D.answers || {})[q.replace(/^\W+/, "").trim()];
+      if (!c.textContent.trim() && ans) c.innerHTML = '<div class="sf-ans">' + ans + "</div>";
+      c.classList.remove("sf-hidden"); c.classList.add("sf-acc");
+      c.removeAttribute("hidden"); c.style.height = "0px";
+      var item = b.closest("h3") ? b.closest("h3").parentElement : null;
+      var svg = b.querySelector("svg");
+      function set(open) {
+        b.setAttribute("aria-expanded", open); b.dataset.state = open ? "open" : "closed";
+        if (item) item.dataset.state = b.dataset.state;
+        if (svg) { svg.style.transition = "transform .3s"; svg.style.transform = open ? "rotate(180deg)" : ""; }
+        c.style.height = open ? c.scrollHeight + "px" : "0px";
+      }
+      b.addEventListener("click", function () { set(b.getAttribute("aria-expanded") !== "true"); });
+    });
+  }
+
+  /* ---- tabs ---- */
+  /* ids of triggers and panels can differ in a saved copy (radix re-rendered), so match by the key after "-content-" */
+  function panelFor(tab) {
+    var key = (tab.getAttribute("aria-controls") || "").split("-content-")[1], box = tab.parentElement;
+    while (box && key) {
+      var ps = [].slice.call(box.querySelectorAll("[role=tabpanel]")).filter(function (p) { return p.id.split("-content-")[1] === key; });
+      if (ps.length) return ps[0];
+      box = box.parentElement;
+    }
+    return document.getElementById(tab.getAttribute("aria-controls"));
+  }
+  document.querySelectorAll("[role=tablist]").forEach(function (list) {
+    var tabs = [].slice.call(list.querySelectorAll("[role=tab]"));
+    tabs.forEach(function (t) {
+      t.addEventListener("click", function () {
+        tabs.forEach(function (o) {
+          var on = o === t, p = panelFor(o);
+          o.setAttribute("aria-selected", on); o.dataset.state = on ? "active" : "inactive";
+          if (p) { p.hidden = !on; p.dataset.state = o.dataset.state; if (on) p.classList.remove("sf-hidden");
+            if (on) { wireAcc(p); wireCarousels(p); p.querySelectorAll(".sf-rv").forEach(function (e) { e.classList.add("sf-in"); }); } }
+        });
+      });
+    });
+  });
+
+  /* ---- carousels ---- */
+  function wireCarousels(root) {
+    root.querySelectorAll("[aria-roledescription=carousel]").forEach(function (car) {
+      if (car.dataset.sfCar) return;
+      var track = car.querySelector(".overflow-hidden > .flex");
+      var slides = track ? [].slice.call(track.children) : [];
+      if (!slides.length || !car.offsetWidth) return;
+      car.dataset.sfCar = 1;
+      var prev, next;
+      car.querySelectorAll("button").forEach(function (b) {
+        var t = b.textContent.trim();
+        if (t === "Previous slide") prev = b; if (t === "Next slide") next = b;
+      });
+      var i = 0, timer;
+      function per() { var w = slides[0].getBoundingClientRect().width; return w ? Math.max(1, Math.round(track.parentElement.clientWidth / w)) : 1; }
+      function max() { return Math.max(0, slides.length - per()); }
+      function go(n) {
+        i = n > max() ? 0 : n < 0 ? max() : n;
+        track.style.transform = "translate3d(" + (-slides[i].offsetLeft + slides[0].offsetLeft) + "px,0,0)";
+        [prev, next].forEach(function (b) { if (b) { b.disabled = false; b.removeAttribute("disabled"); } });
+      }
+      if (prev) prev.addEventListener("click", function () { go(i - 1); restart(); });
+      if (next) next.addEventListener("click", function () { go(i + 1); restart(); });
+      function restart() { clearInterval(timer); if (!reduce && max() > 0) timer = setInterval(function () { go(i + 1); }, 4000); }
+      car.addEventListener("mouseenter", function () { clearInterval(timer); });
+      car.addEventListener("mouseleave", restart);
+      var sx = null;
+      track.addEventListener("touchstart", function (e) { sx = e.touches[0].clientX; }, { passive: true });
+      track.addEventListener("touchend", function (e) { if (sx === null) return; var dx = e.changedTouches[0].clientX - sx;
+        if (Math.abs(dx) > 40) { go(i + (dx < 0 ? 1 : -1)); restart(); } sx = null; });
+      go(0); restart();
+      addEventListener("resize", function () { go(Math.min(i, max())); });
+    });
+  }
+
+  wireAcc(document); wireCarousels(document);
+
+  /* ---- scroll reveal + counters ---- */
+  if (!reduce && "IntersectionObserver" in window) {
+    var sel = "h2, section p, table, [aria-roledescription=carousel], form" + (D.reveal ? ", " + D.reveal : "");
+    var els = [].slice.call(document.querySelectorAll(sel)).filter(function (e) {
+      return !e.closest("header,nav,[role=banner],.sf-rv") && e.getBoundingClientRect().top > innerHeight * 0.9;
+    });
+    var io = new IntersectionObserver(function (es) {
+      es.forEach(function (en) { if (en.isIntersecting) { en.target.classList.add("sf-in"); io.unobserve(en.target); } });
+    }, { threshold: 0.12, rootMargin: "0px 0px -40px 0px" });
+    els.forEach(function (e) { e.classList.add("sf-rv"); io.observe(e); });
+
+    var nums = [].slice.call(document.querySelectorAll("div,span,p")).filter(function (e) {
+      return !e.children.length && /^\D{0,2}\d{1,6}\D{0,4}$/.test(e.textContent.trim()) && parseFloat(getComputedStyle(e).fontSize) >= 26;
+    });
+    var cio = new IntersectionObserver(function (es) {
+      es.forEach(function (en) {
+        if (!en.isIntersecting) return; cio.unobserve(en.target);
+        var el = en.target, m = el.textContent.trim().match(/^(\D*)(\d+)(\D*)$/), end = +m[2], t0 = performance.now();
+        (function step(t) { var k = Math.min(1, (t - t0) / 1400), e = 1 - Math.pow(1 - k, 3);
+          el.textContent = m[1] + Math.round(end * e) + m[3]; if (k < 1) requestAnimationFrame(step); })(t0);
+      });
+    }, { threshold: 0.6 });
+    nums.forEach(function (e) { cio.observe(e); });
+  }
+})();
+</script>

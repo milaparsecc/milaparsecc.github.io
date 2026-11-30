@@ -47,3 +47,189 @@
  </button>
 </aside>
 
+<script id=sf-live>window.SF_DATA = {
+  answerCss: ".sf-ans{padding:0 32px 32px 88px;color:#64748b;font-size:17px;line-height:1.6}@media(max-width:640px){.sf-ans{padding:0 24px 24px 24px}}",
+  answers: {
+    "Jak dlouho trvá vytvoření UGC obsahu?": "Standardní doba dodání je 24-48 hodin od schválení briefu. U složitějších projektů může trvat až 72 hodin. Urgentní objednávky dokážeme vyřídit i během 12 hodin.",
+    "Kolik stojí UGC obsah?": "Ceny se pohybují od 500 Kč za jednoduchý post až po 2500 Kč za komplexní video obsah. Přesnou cenu vám sdělíme po zadání briefu a výběru tvůrce.",
+    "Kdo jsou vaši tvůrci?": "Všichni naši tvůrci procházejí pečlivým výběrovým procesem. Jsou to skuteční lidé s ověřenou identitou, kteří mají zkušenosti s vytvářením autentického obsahu.",
+    "Jaké formáty obsahu nabízíte?": "Vytváříme video recenze, unboxing videa, tutoriály, fotografie produktů, Instagram Stories, TikTok videa a další formáty podle vašich potřeb.",
+    "Jak probíhá proces objednávky?": "Vyplníte brief, vyberete tvůrce, my zajistíme komunikaci a doručení. Platíte až po schválení finálního obsahu. Jednoduché a bezpečné.",
+    "Můžeme si vybrat konkrétního tvůrce?": "Ano, můžete procházet profily našich tvůrců a vybrat si toho, který nejlépe odpovídá vaší značce. Pomůžeme vám s výběrem podle vašich kritérií.",
+    "Jak se stanu UGC tvůrcem?": "Vyplňte registrační formulář, pošlete nám ukázky své práce a vyčkejte schválení. Proces hodnocení trvá obvykle 24-48 hodin.",
+    "Kolik mohu vydělat jako tvůrce?": "Průměrný příjem se pohybuje od 500 do 2500 Kč za projekt. Aktivní tvůrci vydělávají 5000-15000 Kč měsíčně, zkušení tvůrci i více.",
+    "Jaké vybavení potřebujem?": "Stačí vám kvalitní smartphone s dobrou kamerou. Pro video obsah doporučujeme stabilizátor a externí mikrofon, ale není nutný hned na začátku.",
+    "Kdy a jak dostanu zaplaceno?": "Platba se vyplácí do 7 dnů po schválení obsahu značkou. Platíme bankovním převodem nebo přes platební brány podle vaší preference.",
+    "Mohu odmítnout projekt?": "Ano, máte právo odmítnout jakýkoliv projekt, který vám nevyhovuje. Nedoporučujeme to však dělat často, protože to ovlivňuje vaše hodnocení.",
+    "Jak často dostanu nové projekty?": "Záleží na vaší aktivitě a hodnocení. Noví tvůrci dostanou 1-3 projekty měsíčně, zkušení tvůrci mohou mít i 10+ projektů měsíčně."
+  },
+  prep: function () {
+    function panel(end) { return [].slice.call(document.querySelectorAll("[role=tabpanel]")).filter(function (p) { return p.id.slice(-end.length) === end; }); }
+    var pb = panel("content-brands"), pc = panel("content-creators");
+    /* FAQ for creators: same accordion items as for brands, other questions */
+    var qs = [["📝","Jak se stanu UGC tvůrcem?"],["💸","Kolik mohu vydělat jako tvůrce?"],["📱","Jaké vybavení potřebujem?"],
+              ["🏦","Kdy a jak dostanu zaplaceno?"],["❌","Mohu odmítnout projekt?"],["📈","Jak často dostanu nové projekty?"]];
+    if (pb[0] && pc[0] && !pc[0].innerHTML.trim()) {
+      pc[0].innerHTML = pb[0].innerHTML;
+      pc[0].querySelectorAll("button[aria-controls]").forEach(function (b, i) {
+        if (!qs[i]) return;
+        var c = pc[0].querySelector('[id="' + b.getAttribute("aria-controls") + '"]');
+        b.id += "-c"; b.setAttribute("aria-controls", b.getAttribute("aria-controls") + "-c"); if (c) c.id += "-c";
+        var em = b.querySelector(".text-4xl"), h = b.querySelector("h3"); if (em) em.textContent = qs[i][0]; if (h) h.textContent = qs[i][1];
+      });
+    }
+    /* Reviews from creators */
+    var rv = [["Štěpánka T.","„Když jsem se rozhodla zapojit do platformy UGC Reklamy, vnímala jsem to jako výzvu. Chtěla jsem si ověřit, jestli dokážu vytvořit UGC video, za které budou lidé ochotni zaplatit. Už po první zakázce jsem se cítila neskutečně motivovaná. Díky skvělé podpoře pro tvůrce v podobě vzdělávacích videí jsem se mohla pustit do natáčení, i když jsem neměla předchozí zkušenosti. Natáčení videí mě nesmírně baví a UGC Reklamy mi pomáhá růst v tom, co dělám. Proto můžu tuto platformu jednoznačně doporučit všem začátečníkům.“"],
+              ["Verča Pavlů","„Do platformy jsem se rozhodla zapojit kvůli přehlednosti a jednoduchému způsobu, jak si najít klienty. Navíc komunikace s vámi je perfektní, rychlá a vždy dokážete poradit a pomoci. Vše je hezky přehledně na jednom místě a ušetří mi to čas. Nejvíc mě vždy namotivuje, když vidím svá videa u klientů. Vykouzlí mi to úsměv na tváři a je to můj motor do další tvorby. Platformu bych tedy určitě doporučila.“"],
+              ["Kristýnka Volfová","„Komunikace s vámi je na jedničku, vždy mám podporu, možnost zpětné vazby a konstruktivní kritiku. Vždy si vybírám to, co mi je blízké tématem a vždy se mi s danou značkou spolupracovalo dobře. Nejvíce mě potěšilo to, jak se člověk může rozvíjet. Motivuje mě růst a možnost videa posouvat dál. S UGC Reklamy jsem asi 3–4 měsíce a vidím značný posun v kvalitě videí. Určitě doporučuji hlavně lidem, kteří začínají a chtějí mít nad sebou „ruku“.“"],
+              ["Alex Haverlová","„Cez platformu UGC Reklamy som uzavrela zatiaľ jednu UGC spoluprácu a celkový dojem je veľmi pozitívny. Platforma je prehľadná, zrozumiteľná a jednoduchá na používanie. Oceňujem rýchlu komunikáciu zo strany tímu. Veľkým bonusom je podporná WhatsApp skupina a vzdelávací obsah na YouTube. Celkovo však UGC Reklamy hodnotím veľmi pozitívne a určite odporúčam každému, kto chce vstúpiť do sveta UGC spoluprác.“"]];
+    if (pb[1] && pc[1] && !pc[1].innerHTML.trim()) {
+      pc[1].innerHTML = pb[1].innerHTML;
+      var track = pc[1].querySelector(".overflow-hidden > .flex"), first = track && track.children[0];
+      if (track && first) {
+        track.innerHTML = "";
+        rv.forEach(function (r) {
+          var s = first.cloneNode(true);
+          var p = s.querySelector("p"); if (p) p.textContent = r[1];
+          var h = s.querySelector("h4"); if (h) h.textContent = r[0];
+          var av = s.querySelector("span.rounded-full");
+          if (av) av.outerHTML = '<span class="relative flex shrink-0 overflow-hidden rounded-full w-12 h-12" style="display:grid;place-items:center;background:linear-gradient(135deg,#ff8a3d,#ff4d1a);color:#fff;font-weight:600;font-size:18px">' + r[0].charAt(0) + "</span>";
+          track.appendChild(s);
+        });
+      }
+    }
+  }
+};
+
+/* Restores the live behaviour of this saved page (SingleFile copy): accordions, tabs, carousels,
+   scroll reveal and counters. Texts of panels that were never opened when the page was saved are filled from DATA. */
+(function () {
+  var D = window.SF_DATA || {};
+  var reduce = matchMedia("(prefers-reduced-motion: reduce)").matches;
+  var css = document.createElement("style");
+  css.textContent =
+    ".sf-acc{overflow:hidden;transition:height .35s cubic-bezier(.4,0,.2,1)}" +
+    ".sf-rv{opacity:0;transform:translateY(24px);transition:opacity .7s ease,transform .7s cubic-bezier(.2,.7,.2,1)}" +
+    ".sf-rv.sf-in{opacity:1;transform:none}" +
+    "[aria-roledescription=carousel] .overflow-hidden>.flex{transition:transform .6s cubic-bezier(.4,0,.2,1)}" +
+    (D.answerCss || "");
+  document.head.appendChild(css);
+
+  if (typeof D.prep === "function") D.prep();
+  /* ---- fill content that was empty in the saved copy ---- */
+  (D.fill || []).forEach(function (f) {
+    var el = document.querySelector(f.sel);
+    if (el && !el.innerHTML.trim()) el.innerHTML = f.html;
+  });
+
+  /* ---- accordions ---- */
+  function wireAcc(root) {
+    root.querySelectorAll("button[aria-controls][aria-expanded]").forEach(function (b, i) {
+      if (b.dataset.sfAcc) return; b.dataset.sfAcc = 1;
+      var c = document.getElementById(b.getAttribute("aria-controls"));
+      if (!c) return;
+      var q = (b.textContent || "").replace(/\s+/g, " ").trim();
+      var ans = (D.answers || {})[q.replace(/^\W+/, "").trim()];
+      if (!c.textContent.trim() && ans) c.innerHTML = '<div class="sf-ans">' + ans + "</div>";
+      c.classList.remove("sf-hidden"); c.classList.add("sf-acc");
+      c.removeAttribute("hidden"); c.style.height = "0px";
+      var item = b.closest("h3") ? b.closest("h3").parentElement : null;
+      var svg = b.querySelector("svg");
+      function set(open) {
+        b.setAttribute("aria-expanded", open); b.dataset.state = open ? "open" : "closed";
+        if (item) item.dataset.state = b.dataset.state;
+        if (svg) { svg.style.transition = "transform .3s"; svg.style.transform = open ? "rotate(180deg)" : ""; }
+        c.style.height = open ? c.scrollHeight + "px" : "0px";
+      }
+      b.addEventListener("click", function () { set(b.getAttribute("aria-expanded") !== "true"); });
+    });
+  }
+
+  /* ---- tabs ---- */
+  /* ids of triggers and panels can differ in a saved copy (radix re-rendered), so match by the key after "-content-" */
+  function panelFor(tab) {
+    var key = (tab.getAttribute("aria-controls") || "").split("-content-")[1], box = tab.parentElement;
+    while (box && key) {
+      var ps = [].slice.call(box.querySelectorAll("[role=tabpanel]")).filter(function (p) { return p.id.split("-content-")[1] === key; });
+      if (ps.length) return ps[0];
+      box = box.parentElement;
+    }
+    return document.getElementById(tab.getAttribute("aria-controls"));
+  }
+  document.querySelectorAll("[role=tablist]").forEach(function (list) {
+    var tabs = [].slice.call(list.querySelectorAll("[role=tab]"));
+    tabs.forEach(function (t) {
+      t.addEventListener("click", function () {
+        tabs.forEach(function (o) {
+          var on = o === t, p = panelFor(o);
+          o.setAttribute("aria-selected", on); o.dataset.state = on ? "active" : "inactive";
+          if (p) { p.hidden = !on; p.dataset.state = o.dataset.state; if (on) p.classList.remove("sf-hidden");
+            if (on) { wireAcc(p); wireCarousels(p); p.querySelectorAll(".sf-rv").forEach(function (e) { e.classList.add("sf-in"); }); } }
+        });
+      });
+    });
+  });
+
+  /* ---- carousels ---- */
+  function wireCarousels(root) {
+    root.querySelectorAll("[aria-roledescription=carousel]").forEach(function (car) {
+      if (car.dataset.sfCar) return;
+      var track = car.querySelector(".overflow-hidden > .flex");
+      var slides = track ? [].slice.call(track.children) : [];
+      if (!slides.length || !car.offsetWidth) return;
+      car.dataset.sfCar = 1;
+      var prev, next;
+      car.querySelectorAll("button").forEach(function (b) {
+        var t = b.textContent.trim();
+        if (t === "Previous slide") prev = b; if (t === "Next slide") next = b;
+      });
+      var i = 0, timer;
+      function per() { var w = slides[0].getBoundingClientRect().width; return w ? Math.max(1, Math.round(track.parentElement.clientWidth / w)) : 1; }
+      function max() { return Math.max(0, slides.length - per()); }
+      function go(n) {
+        i = n > max() ? 0 : n < 0 ? max() : n;
+        track.style.transform = "translate3d(" + (-slides[i].offsetLeft + slides[0].offsetLeft) + "px,0,0)";
+        [prev, next].forEach(function (b) { if (b) { b.disabled = false; b.removeAttribute("disabled"); } });
+      }
+      if (prev) prev.addEventListener("click", function () { go(i - 1); restart(); });
+      if (next) next.addEventListener("click", function () { go(i + 1); restart(); });
+      function restart() { clearInterval(timer); if (!reduce && max() > 0) timer = setInterval(function () { go(i + 1); }, 4000); }
+      car.addEventListener("mouseenter", function () { clearInterval(timer); });
+      car.addEventListener("mouseleave", restart);
+      var sx = null;
+      track.addEventListener("touchstart", function (e) { sx = e.touches[0].clientX; }, { passive: true });
+      track.addEventListener("touchend", function (e) { if (sx === null) return; var dx = e.changedTouches[0].clientX - sx;
+        if (Math.abs(dx) > 40) { go(i + (dx < 0 ? 1 : -1)); restart(); } sx = null; });
+      go(0); restart();
+      addEventListener("resize", function () { go(Math.min(i, max())); });
+    });
+  }
+
+  wireAcc(document); wireCarousels(document);
+
+  /* ---- scroll reveal + counters ---- */
+  if (!reduce && "IntersectionObserver" in window) {
+    var sel = "h2, section p, table, [aria-roledescription=carousel], form" + (D.reveal ? ", " + D.reveal : "");
+    var els = [].slice.call(document.querySelectorAll(sel)).filter(function (e) {
+      return !e.closest("header,nav,[role=banner],.sf-rv") && e.getBoundingClientRect().top > innerHeight * 0.9;
+    });
+    var io = new IntersectionObserver(function (es) {
+      es.forEach(function (en) { if (en.isIntersecting) { en.target.classList.add("sf-in"); io.unobserve(en.target); } });
+    }, { threshold: 0.12, rootMargin: "0px 0px -40px 0px" });
+    els.forEach(function (e) { e.classList.add("sf-rv"); io.observe(e); });
+
+    var nums = [].slice.call(document.querySelectorAll("div,span,p")).filter(function (e) {
+      return !e.children.length && /^\D{0,2}\d{1,6}\D{0,4}$/.test(e.textContent.trim()) && parseFloat(getComputedStyle(e).fontSize) >= 26;
+    });
+    var cio = new IntersectionObserver(function (es) {
+      es.forEach(function (en) {
+        if (!en.isIntersecting) return; cio.unobserve(en.target);
+        var el = en.target, m = el.textContent.trim().match(/^(\D*)(\d+)(\D*)$/), end = +m[2], t0 = performance.now();
+        (function step(t) { var k = Math.min(1, (t - t0) / 1400), e = 1 - Math.pow(1 - k, 3);
+          el.textContent = m[1] + Math.round(end * e) + m[3]; if (k < 1) requestAnimationFrame(step); })(t0);
+      });
+    }, { threshold: 0.6 });
+    nums.forEach(function (e) { cio.observe(e); });
+  }
+})();
+</script>

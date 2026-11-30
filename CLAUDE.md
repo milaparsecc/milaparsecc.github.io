@@ -123,7 +123,10 @@ explain them in plain language (she writes in Russian), and never leave the buil
   100svh − 98px, object-fit cover with per-photo focus `pos` (built for Mynds totes, now unused: owner preferred full-width uncropped squares over fitting the screen;
   she rejected side margins). Mynds totes row = plain [square tote, square girl] row.
 - `public/sites/ugc-reklamy/`, `public/sites/improovio/` — SingleFile copies of two of her client landing pages built in Lovable
-  (projects live in her ex-boss's Lovable account and may vanish). Static, no JS: animations/carousels/tabs don't run.
+  (projects live in her ex-boss's Lovable account and may vanish). Behaviour restored by an inline <script id=sf-live> (source kept in each file; data part = SF_DATA with FAQ answers,
+  creator FAQ/reviews and Improovio Psycholog/AI chat tables taken from the live sites): accordions, tabs (matched by the key after
+  "-content-" — saved trigger/panel ids differ), carousels (arrows, swipe, 4 s autoplay, pause on hover), scroll reveal, number counters.
+  Creator review avatars = initial letters (real photos weren't saved). Category filter buttons on Improovio are not wired.
   Cleaned: empty script removed, links to *.lovable.app/dev → "#", Lovable badge hidden, noindex. Not linked from the site yet —
   case pages (site-in-browser block) wait for her client/year/role. Screenshots of both also sent to her as a zip.
 - `hiddenGallery` — gallery items kept in the data but not shown (First Class: Sebepřijetí set, hidden Nov 2026 until the
