@@ -122,6 +122,10 @@ explain them in plain language (she writes in Russian), and never leave the buil
 - Gallery item `{ "type": "row", "ratio"?, "items": [{ "src", "pos"? }] }` → side-by-side row that fits the screen height: boxes (ratio, default 4:5; Mynds totes 1:1) capped at
   100svh − 98px, object-fit cover with per-photo focus `pos` (built for Mynds totes, now unused: owner preferred full-width uncropped squares over fitting the screen;
   she rejected side margins). Mynds totes row = plain [square tote, square girl] row.
+- `public/sites/ugc-reklamy/`, `public/sites/improovio/` — SingleFile copies of two of her client landing pages built in Lovable
+  (projects live in her ex-boss's Lovable account and may vanish). Static, no JS: animations/carousels/tabs don't run.
+  Cleaned: empty script removed, links to *.lovable.app/dev → "#", Lovable badge hidden, noindex. Not linked from the site yet —
+  case pages (site-in-browser block) wait for her client/year/role. Screenshots of both also sent to her as a zip.
 - `hiddenGallery` — gallery items kept in the data but not shown (First Class: Sebepřijetí set, hidden Nov 2026 until the
   owner adds more design; move it back into `gallery` to show it).
 - `titleScript` — optional word after the title in Adobe Handwriting (e.g. la FORMULA + "Christmas").
