@@ -211,7 +211,7 @@
   if (!reduce && "IntersectionObserver" in window) {
     var sel = "h2, section p, table, [aria-roledescription=carousel], form" + (D.reveal ? ", " + D.reveal : "");
     var els = [].slice.call(document.querySelectorAll(sel)).filter(function (e) {
-      return !e.closest("header,nav,[role=banner],.sf-rv") && e.getBoundingClientRect().top > innerHeight * 0.9;
+      return !e.closest("header,nav,[role=banner],.sf-rv,[aria-roledescription=slide],[role=tabpanel][hidden],[role=region]") && e.getBoundingClientRect().top > innerHeight * 0.9;
     });
     var io = new IntersectionObserver(function (es) {
       es.forEach(function (en) { if (en.isIntersecting) { en.target.classList.add("sf-in"); io.unobserve(en.target); } });
