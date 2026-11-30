@@ -111,7 +111,7 @@ explain them in plain language (she writes in Russian), and never leave the buil
   Print/wayfinding/merch chapters wait for her files. Merch opens with a square row: totes-*.mp4 (her 7 tote designs, 1440² — sizes must be multiples of 16, plus a hairline fix: in seamless rows a
   video is 2px wider with the extra clipped (clip-path) — owner saw a dark line at the video/photo seam that vanished in screenshots — 0.5 s each,
   hard cuts, mynds first, then body→soul; no mind tote) | tote-model-*.jpg (her photo: girl with totes on mint).
-  Then a square row: cardbox-*.jpg ("Otázky pro lepší život" question-card box) | cards-*.jpg (card designs on mint, top square crop).
+  Then a square row: cards-*.jpg (card designs on mint, top square crop) | cardbox-*.jpg ("Otázky pro lepší život" box).
 - Gallery item `{ "type": "set", "title", "items": [...] }` → small label + a row (e.g. one ad campaign per book;
   4 per row on desktop, 2 on phones). Used in First Class Social Ads. Items may be .mp4 (silent autoplay loop),
   mixed with images (never two videos side by side; videos within the first 4, i.e. visible without scrolling:
