@@ -186,7 +186,8 @@ explain them in plain language (she writes in Russian), and never leave the buil
 
 ## Analytics
 - Google Analytics 4: `site.json` → `analytics.gaId` (G-EHQ1K4ZLZ2). Loaded only after the visitor clicks Accept in the
-  cookie banner (Layout.astro; choice in localStorage `mp-cookie-consent`); "Cookies" button in the footer reopens it.
+  cookie banner (Layout.astro; choice in localStorage `mp-cookie-consent`; owner wanted it less noticeable → small light pill
+  bottom-left, short text, outlined "OK" + faint "No, thanks", no black button); "Cookies" button in the footer reopens it.
 
 ## Fonts
 - Google Fonts: Instrument Serif, Inter (loaded in `src/layouts/Layout.astro`).

@@ -109,10 +109,10 @@ const isActive = (href: string): boolean => !href.includes("#") && path.startsWi
       <>
         <!-- Cookie consent: Google Analytics loads only after "Accept" (choice kept in localStorage) -->
         <div class="cookie" id="cookie-banner" role="dialog" aria-label="Cookies" hidden>
-          <p class="cookie__text">I use Google Analytics cookies to see which projects visitors look at. You can change your choice anytime under “Cookies” at the bottom of the page.</p>
+          <p class="cookie__text">Analytics cookies help me see which projects you like.</p>
           <div class="cookie__actions">
-            <button class="nav__cta" type="button" data-cookie="yes">Accept</button>
-            <button class="upper cookie__decline" type="button" data-cookie="no">Decline</button>
+            <button class="cookie__ok" type="button" data-cookie="yes">OK</button>
+            <button class="cookie__decline" type="button" data-cookie="no">No, thanks</button>
           </div>
         </div>
         <script is:inline define:vars={{ gaId: site.analytics.gaId }}>
